@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet" />
+  <title>PesteAla-about-us</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: ltr;  /* اصلاح شد */
+      min-height: 100vh;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.5) 50%);
+      background-image: url("https://s34.picofile.com/file/8486628634/ChatGPT_Image_Jun_14_2025_12_15_25_PM.png");
+      background-position: center;
+      background-size: cover;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* نوبار اصلی */
+    .navbar {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 2px solid #7BAF7A;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Noto Nastaliq Urdu", serif;
+      position: relative;
+      z-index: 1000;
+      top: -10px;
+    }
+
+    /* لوگو */
+    .logo {
+      width: 150px;
+      height: 100px;
+      background-image: url('https://s34.picofile.com/file/8486628668/Screenshot_5_.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    /* لیست لینک‌ها */
+    .nav-links {
+      text-align: right;
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      transition: all 0.4s ease;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links li a:hover {
+      color: #7BAF7A;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      right: 0;
+      background-color: #7BAF7A;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* ======= استایل همبرگر منو ======= */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1100;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* موبایل */
+    @media (max-width: 768px) {
+      .navbar { flex-wrap: wrap; padding: 15px 20px; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        width: 100%;
+        border-radius: 0 0 10px 10px;
+        padding: 10px 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-20px);
+        opacity: 0;
+        display: none;
+      }
+      .nav-links.active { display: flex; transform: translateY(0); opacity: 1; }
+      .nav-links li { padding: 12px 20px; border-bottom: 1px solid #eee; }
+      .nav-links li:last-child { border-bottom: none; }
+      .nav-links li a { font-size: 18px; display: block; padding: 10px 20px; }
+      .nav-links li a::after { display: none; }
+
+      /* 📱 متن درباره ما روی موبایل */
+      .scroll-frame {
+        padding: 40px 20px;   /* کمتر شد */
+        font-size: 16px;      /* ریزتر شد */
+        line-height: 2;       /* خواناتر */
+      }
+    }
+
+    /* کادر طومار سنتی */
+    .scroll-frame {
+      direction: rtl;
+      max-width: 1000px;
+      margin: 40px auto 80px auto;
+      padding: 150px 40px;  /* کمتر شد */
+      background-color: #fff8e1;
+      font-family: "Noto Nastaliq Urdu", serif;
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: justify;   /* ✅ متن منظم */
+      word-break: break-word; /* ✅ جلوگیری از به‌هم‌ریختگی */
+      color: #5b3a0f;
+      border: 10px double #a67c00;
+      border-radius: 25px;
+      box-shadow: 0 5px 10px black, inset 0 0 15px rgba(255, 235, 179, 0.9);
+      position: relative;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .scroll-frame:hover {
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3),
+                  inset 0 0 20px rgba(255, 235, 179, 0.95);
+      transform: translateY(-5px) scale(1.005);
+    }
+
+    .scroll-frame::before {
+      content: "";
+      position: absolute;
+      top: 10px; bottom: 10px; left: 10px; right: 10px;
+      border-radius: 15px;
+      box-shadow: inset 0 0 30px rgba(255, 235, 179, 0.9);
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-frame p {
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"></div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about-us.html">درباره ما</a></li>
+      <li><a href="page-off.html">تخفیف‌دارها</a></li>
+      <li><a href="products.html">محصولات</a></li>
+      <li><a href="index.html">خانه</a></li>
+    </ul>
+  </nav>
+
+  <div class="scroll-frame">
+    <p>
+      مجموعه پسته اعلاء از سال ۱۳۹۹ فعالیت خود را آغاز کرده است. تمام تلاش ما به عنوان تولید کننده پسته این است که پسته درجه یک،
+      با کیفیت و خوش طعم را به مشتریان عزیزمان ارائه بدهیم. تمام سعی ما بر این است که بهترین کیفیت را با منصفانه‌ترین قیمت ارائه دهیم.
+    </p>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      const menuToggle = document.querySelector(".menu-toggle");
+      navLinks.classList.toggle("active");
+      menuToggle.classList.toggle("active");
+      if (navLinks.classList.contains("active")) {
+        document.querySelectorAll(".nav-links a").forEach(link => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+          });
+        });
+      }
+    }
+    document.addEventListener("click", function(event) {
+      const navLinks = document.getElementById("navLinks");
+      const menuToggle = document.querySelector(".menu-toggle");
+      if (!event.target.closest(".navbar") && navLinks.classList.contains("active")) {
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>

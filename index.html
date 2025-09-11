@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet" />
+  <title>PesteAla</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: ltr;
+      margin: 0;
+      padding: 0;
+      background: url("photos/ChatGPT Image Jun 14, 2025, 12_15_25 PM.png") center center / cover no-repeat fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .main {
+      background: url("https://s34.picofile.com/file/8486628634/ChatGPT_Image_Jun_14_2025_12_15_25_PM.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .main-word {
+      color: #fff;
+      position: absolute;
+      right: 100px;
+      top: 45px;
+      font-size: 35px;
+      white-space: nowrap;
+      z-index: 999;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    .main-word:hover {
+      transform: scale(1.05);
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 20px auto 0 auto;
+      padding: 15px 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 2px solid #7BAF7A;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px black;
+      position: relative;
+      top: 10px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .navbar:hover {
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      width: 150px;
+      height: 100px;
+      background-image: url("https://s34.picofile.com/file/8486628668/Screenshot_5_.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      text-align: right;
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      font-family: "Noto Nastaliq Urdu", serif;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links li a:hover {
+      color: #7BAF7A;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      right: 0;
+      background-color: #7BAF7A;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1100;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        width: 100%;
+        padding: 10px 0;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transform: translateY(-20px);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .nav-links.active {
+        display: flex;
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        padding: 12px 20px;
+      }
+
+      .nav-links li a::after {
+        display: none;
+      }
+    }
+
+    .top-products {
+      max-width: 1200px;
+      margin: 40px auto 80px auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      position: relative;
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 7px 10px black;
+      transition: all 0.4s ease;
+      width: 250px;
+      text-align: center;
+      font-family: "Noto Nastaliq Urdu", serif;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .product-card:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .product-card:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .product-card:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) !important;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease-in;
+    }
+
+    .product-card img {
+      max-width: 110%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      margin-left: -9px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-card h3 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .product-card p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .product-card button,
+    .product-card a.buy-btn {
+      background-color: #7BAF7A;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .product-card button:hover,
+    .product-card a.buy-btn:hover {
+      background-color: #689f68;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: #d93025;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 0 8px #fff;
+      user-select: none;
+      z-index: 10;
+      margin-top: -5px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-word {
+        right: 50%;
+        transform: translateX(50%);
+        font-size: 28px;
+        text-align: center;
+        width: 100%;
+        padding: 0 20px;
+      }
+      
+      .product-card {
+        width: 80%;
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-word {
+        font-size: 24px;
+        top: 20px;
+      }
+      
+      .top-products {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="main">
+  <h2 class="main-word">پسته اعلاء</h2>
+
+  <div class="navbar">
+    <div class="logo"></div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about-us.html" target="_blank">درباره ما</a></li>
+      <li><a href="page-off.html" target="_blank">تخفیف‌دارها</a></li>
+      <li><a href="products.html" target="_blank">محصولات</a></li>
+    </ul>
+  </div>
+
+  <section class="top-products">
+    <div class="product-card">
+      <div class="discount-badge">تخفیف داغ</div>
+      <img src="https://kashaninuts.com/wp-content/uploads/2021/05/%D8%AE%D8%B4%DA%A9%D8%A8%D8%A7%D8%B107_0075_Layer-3.jpg" alt="پسته خام ممتاز" />
+      <h3>پسته خام ممتاز</h3>
+      <p><del style="color: red;">۱٬۳۰۰٬۰۰۰ تومان</del></p>
+      <p>۱٬۲۰۰٬۰۰۰ تومان</p>
+      <h3 style="font-family: B Nazanin;">ارسال رایگان</h3>
+      <a href="products/product-peste3.html" target="_blank" class="buy-btn">مشاهده</a>
+    </div>
+
+    <div class="product-card">
+      <div class="discount-badge">تخفیف داغ</div>
+      <img src="https://wistore.ir/wp-content/uploads/2025/01/PRO5674-1.jpg" alt="پسته شور شده" />
+      <h3>پسته شور شده مخصوص</h3>
+      <p><del style="color: red;">۱٬۴۰۰٬۰۰۰تومان</del></p>
+      <p>۱٬۳۰۰٬۰۰۰ تومان</p>
+      <h3 style="font-family: B Nazanin;">ارسال رایگان</h3>
+      <a href="products/product-peste2.html" target="_blank" class="buy-btn">مشاهده</a>
+    </div>
+
+    <div class="product-card">
+      <div class="discount-badge">تخفیف داغ</div>
+      <img src="https://shp.aradbranding.com/images/2024/10/1728479916_1722167579_mceu_11882359011708258065938_11zon.jpg" alt="پسته خندان" />
+      <h3>پسته خندان صادراتی</h3>
+      <p><del style="color: red;">۱٬۷۰۰٬۰۰۰تومان</del></p>
+      <p>۱٬۴۵۰٬۰۰۰تومان</p>
+      <h3 style="font-family: B Nazanin;">ارسال رایگان</h3>
+      <a href="products/product-peste.html" target="_blank" class="buy-btn">مشاهده</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  function toggleMenu() {
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.querySelector(".menu-toggle");
+    
+    navLinks.classList.toggle("active");
+    menuToggle.classList.toggle("active");
+    
+    // بستن منو وقتی روی لینک کلیک می‌شود
+    if (navLinks.classList.contains("active")) {
+      document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          menuToggle.classList.remove("active");
+        });
+      });
+    }
+  }
+
+  // بستن منو وقتی روی خارج از منو کلیک می‌شود
+  document.addEventListener("click", function(event) {
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.querySelector(".menu-toggle");
+    
+    if (!event.target.closest(".navbar") && navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+      menuToggle.classList.remove("active");
+    }
+  });
+
+  // مدیریت نمایش عنوان اصلی در اندازه‌های مختلف
+  function checkMainWord() {
+    const mainWord = document.querySelector('.main-word');
+    if (!mainWord) return;
+
+    const breakpoint = 1680; // نقطه شکست برای موبایل
+
+    if (window.innerWidth <= breakpoint) {
+      mainWord.style.display = 'none';
+    } else {
+      mainWord.style.display = 'block';
+    }
+  }
+
+  window.addEventListener('resize', checkMainWord);
+  window.addEventListener('load', checkMainWord);
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet" />
+  <title>PesteAla - پسته خام ممتاز</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      direction: ltr;
+      font-family: "Noto Nastaliq Urdu", serif;
+      background: url('https://s34.picofile.com/file/8486628634/ChatGPT_Image_Jun_14_2025_12_15_25_PM.png') center/cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 2px solid #7BAF7A;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .logo {
+      width: 150px;
+      height: 100px;
+      background: url("https://s34.picofile.com/file/8486628668/Screenshot_5_.png") center/contain no-repeat;
+    }
+
+    .nav-links {
+      text-align: right;
+      list-style: none;
+      gap: 30px;
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      width: 100%;
+      border-radius: 0 0 10px 10px;
+      padding: 10px 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.active {
+      display: flex;
+    }
+
+    .nav-links li a {
+      text-align: right;
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      padding: 10px 20px;
+      display: block;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #7BAF7A;
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1002;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 769px) {
+      .menu-toggle { display: none !important; }
+      .nav-links {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      .nav-links li a { padding: 0; }
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 40px auto;
+      display: flex;
+      flex-wrap: wrap-reverse;
+      background-color: rgba(255, 255, 255, 0.97);
+      border-radius: 12px;
+      box-shadow: 0px 7px 10px rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      gap: 20px;
+    }
+
+    .image-box {
+      flex: 1 1 300px;
+      background: url("https://s34.picofile.com/file/8486628650/pistachio.png") center/cover no-repeat;
+      border-radius: 12px;
+      min-height: 350px;
+      transition: transform 0.4s ease, filter 0.4s ease;
+      cursor: zoom-in;
+    }
+
+    .image-box:hover {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    .info-box {
+      flex: 1 1 400px;
+      direction: rtl;
+      font-family: "B Nazanin", sans-serif;
+    }
+
+    .text, .text2, .text3, .text4, .text5 {
+      margin-bottom: 20px;
+    }
+
+    .text p, .text2 p, .text3 p, .text4 p, .text5 p {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .text-answer, .text2-answer {
+      color: grey;
+      font-size: 25px;
+      margin-top: 5px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .counter button {
+      background-color: #7BAF7A;
+      color: white;
+      font-family: "B Nazanin";
+      border: none;
+      border-radius: 6px;
+      padding: 5px 15px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .counter button:hover {
+      background-color: #689f68;
+    }
+
+    .counter span {
+      font-size: 18px;
+      min-width: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .add-to-cart {
+      background-color: #d93025;
+      color: white;
+      font-family: "B Nazanin";
+      padding: 16px 40px;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(217, 48, 37, 0.5);
+      transition: all 0.3s;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 25px;
+      display: block;
+    }
+
+    .add-to-cart:hover {
+      background-color: #bb2415;
+      box-shadow: 0 8px 20px rgba(187, 36, 21, 0.7);
+    }
+
+    #price-display {
+      font-size: 28px;
+      font-weight: 900;
+      color: #444;
+      margin-top: 5px;
+      direction: rtl;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        flex-direction: column-reverse;
+        padding: 15px;
+      }
+      .image-box, .info-box {
+        flex: 1 1 100%;
+      }
+      .add-to-cart {
+        max-width: 100%;
+        padding: 14px 0;
+        font-size: 20px;
+      }
+      #price-display {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"></div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../about-us.html">درباره ما</a></li>
+      <li><a href="../page-off.html">تخفیف دار ها</a></li>
+      <li><a href="../products.html">محصولات</a></li>
+      <li><a href="../index.html">خانه</a></li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="image-box"></div>
+    <div class="info-box">
+      <div class="text">
+        <p>نام محصول:</p>
+        <div class="text-answer">پسته خام ممتاز</div>
+      </div>
+      <div class="text2">
+        <p>مشخصات محصول:</p>
+        <div class="text2-answer">
+          <p>پسته اصل ایلخچی</p>
+          <p>ارسال با اسنپ در شهر تبریز</p>
+          <p>ارسال با پست پیشتاز به سایر شهرها در سریع‌ترین زمان ممکن</p>
+        </div>
+      </div>
+      <div class="text3">
+        <p>انتخاب وزن:</p>
+        <select id="weight" onchange="updatePrice()">
+          <option value="300">۳۰۰ گرم</option>
+          <option value="500">نیم کیلوگرم</option>
+          <option value="700">۷۰۰ گرم</option>
+          <option value="1000">۱ کیلوگرم</option>
+        </select>
+      </div>
+      <div class="text5">
+        <p>تعداد:</p>
+        <div class="counter">
+          <button onclick="changeQuantity(-1)">−</button>
+          <span id="quantity">1</span>
+          <button onclick="changeQuantity(1)">+</button>
+        </div>
+      </div>
+      <div class="text4">
+        <p>قیمت:</p>
+        <div class="text-answer" id="price-display">۳۹۰٬۰۰۰ تومان</div>
+      </div>
+      <button class="add-to-cart">افزودن به سبد خرید</button>
+    </div>
+  </div>
+
+<script>
+  const pricePerWeight = {
+    300: 360000,
+    500: 600000,
+    700: 840000,
+    1000: 1200000
+  };
+
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+  function changeQuantity(change) {
+    const quantitySpan = document.getElementById("quantity");
+    let current = parseInt(quantitySpan.innerText);
+    current += change;
+    if (current < 1) current = 1;
+    if (current > 20) current = 20;
+    quantitySpan.innerText = current;
+    updatePrice();
+  }
+
+  function updatePrice() {
+    const weight = document.getElementById("weight").value;
+    const quantity = parseInt(document.getElementById("quantity").innerText);
+    const price = pricePerWeight[weight] * quantity;
+    document.getElementById("price-display").innerText =
+      price.toLocaleString("fa-IR") + " تومان";
+  }
+
+  updatePrice();
+</script>
+
+</body>
+</html>
